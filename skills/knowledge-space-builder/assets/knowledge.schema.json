@@ -1,0 +1,592 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/consequence-aware-skills/knowledge.schema.json",
+  "title": "knowledge-space-builder canonical knowledge data",
+  "type": "object",
+  "properties": {
+    "base_iri": {
+      "type": "string",
+      "pattern": "^https?://[^\\s]+[/#]$"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "enum": [
+              "manual",
+              "product_data",
+              "standard",
+              "law",
+              "guidance",
+              "publication",
+              "support",
+              "expert",
+              "synthetic",
+              "other"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "access": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "type",
+          "version",
+          "access"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "kind": {
+            "enum": [
+              "class",
+              "individual"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "terminological": {
+            "type": "boolean"
+          },
+          "terms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "lang": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "role": {
+                  "enum": [
+                    "preferred",
+                    "alternative",
+                    "deprecated",
+                    "do_not_translate"
+                  ]
+                },
+                "status": {
+                  "enum": [
+                    "candidate",
+                    "approved",
+                    "rejected"
+                  ]
+                },
+                "evidence": {
+                  "enum": [
+                    "explicit",
+                    "derived",
+                    "hypothesis",
+                    "synthetic"
+                  ]
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+                      },
+                      "locator": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "note": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "source",
+                      "locator"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Semantische Anmerkung, z. B. Teiläquivalenz in dieser Sprache."
+                }
+              },
+              "required": [
+                "lang",
+                "text",
+                "role",
+                "status",
+                "evidence",
+                "refs"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "definitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "lang": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "enum": [
+                    "candidate",
+                    "approved",
+                    "rejected"
+                  ]
+                },
+                "evidence": {
+                  "enum": [
+                    "explicit",
+                    "derived",
+                    "hypothesis",
+                    "synthetic"
+                  ]
+                },
+                "refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+                      },
+                      "locator": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "note": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "source",
+                      "locator"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "lang",
+                "text",
+                "status",
+                "evidence",
+                "refs"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "approved",
+              "rejected"
+            ]
+          },
+          "evidence": {
+            "enum": [
+              "explicit",
+              "derived",
+              "hypothesis",
+              "synthetic"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "source",
+                "locator"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "area": {
+            "enum": [
+              "object",
+              "use",
+              "user",
+              "environment",
+              "regulation",
+              "market",
+              "organisation",
+              "consequence"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "category",
+          "terminological",
+          "terms",
+          "definitions",
+          "status",
+          "evidence",
+          "refs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "kind": {
+            "enum": [
+              "object",
+              "data"
+            ]
+          },
+          "definition": {
+            "type": "string",
+            "minLength": 1
+          },
+          "datatype": {
+            "enum": [
+              "decimal",
+              "integer",
+              "boolean",
+              "string",
+              "dateTime"
+            ]
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "definition"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "statements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "subject": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "predicate": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "object": {
+            "oneOf": [
+              {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "value": {
+                    "type": [
+                      "number",
+                      "boolean",
+                      "string"
+                    ]
+                  },
+                  "datatype": {
+                    "enum": [
+                      "decimal",
+                      "integer",
+                      "boolean",
+                      "string",
+                      "dateTime"
+                    ]
+                  }
+                },
+                "required": [
+                  "value",
+                  "datatype"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "form": {
+            "enum": [
+              "subclass",
+              "instance",
+              "assertion",
+              "some",
+              "claim"
+            ]
+          },
+          "modality": {
+            "enum": [
+              "factual",
+              "possible",
+              "required",
+              "prohibited",
+              "recommended",
+              "unknown"
+            ]
+          },
+          "context": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+            },
+            "minItems": 0
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "scope": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "status": {
+            "enum": [
+              "candidate",
+              "approved",
+              "rejected"
+            ]
+          },
+          "evidence": {
+            "enum": [
+              "explicit",
+              "derived",
+              "hypothesis",
+              "synthetic"
+            ]
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+                },
+                "locator": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "source",
+                "locator"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "consequence": {
+            "type": "object",
+            "properties": {
+              "class": {
+                "enum": [
+                  "physical",
+                  "non-physical"
+                ]
+              },
+              "category": {
+                "enum": [
+                  "health",
+                  "property",
+                  "environment",
+                  "legal",
+                  "contractual",
+                  "financial",
+                  "reputation",
+                  "security",
+                  "operational",
+                  "communication"
+                ]
+              },
+              "severity": {
+                "enum": [
+                  "critical",
+                  "major",
+                  "minor"
+                ]
+              }
+            },
+            "required": [
+              "class",
+              "category",
+              "severity"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "subject",
+          "predicate",
+          "object",
+          "form",
+          "modality",
+          "context",
+          "conditions",
+          "scope",
+          "status",
+          "evidence",
+          "refs"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 0
+    },
+    "layer": {
+      "type": "object",
+      "description": "Optional: Schicht des Wissensraums (core = organisationsweit, area = Wissensbereich wie Patente oder eine Produktfamilie, project = nur für ein Projekt).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+        },
+        "kind": {
+          "enum": [
+            "core",
+            "area",
+            "project"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locales": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "base_iri",
+    "sources",
+    "entities",
+    "properties",
+    "statements",
+    "issues",
+    "changes"
+  ],
+  "additionalProperties": false
+}

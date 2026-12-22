@@ -1,0 +1,67 @@
+@prefix f: <https://example.org/lab-hotplate-demo#> .
+@prefix ns1: <https://example.org/consequence-aware-skills/meta#conceptRelation/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ns1:hasPart a rdf:Property ;
+    rdfs:comment "Ganzes hat Teil. (concept-level link; consult claim record for original semantics)" .
+
+f:Burn a skos:Concept ;
+    skos:inScheme f:scheme ;
+    skos:prefLabel "Verbrennung"@de,
+        "burn"@en .
+
+f:Cleaning a skos:Concept ;
+    skos:inScheme f:scheme ;
+    skos:prefLabel "Reinigen"@de,
+        "cleaning"@en .
+
+f:Fire a skos:Concept ;
+    skos:inScheme f:scheme ;
+    skos:prefLabel "Brand"@de,
+        "fire"@en .
+
+f:FlammableLiquid a skos:Concept ;
+    skos:inScheme f:scheme ;
+    skos:prefLabel "entzündbare Flüssigkeit"@de,
+        "flammable liquid"@en .
+
+f:Hotplate a skos:Concept ;
+    skos:definition "Laborgerät zum Erwärmen von Proben in geeigneten Gefäßen über eine beheizte Fläche."@de,
+        "Laboratory device for heating samples in suitable vessels by means of a heated surface."@en ;
+    skos:inScheme f:scheme ;
+    skos:prefLabel "Heizplatte"@de,
+        "hotplate"@en ;
+    ns1:hasPart f:HeatingSurface,
+        f:ResidualHeatIndicator .
+
+f:ResidualHeat a skos:Concept ;
+    skos:inScheme f:scheme ;
+    skos:prefLabel "Restwärme"@de,
+        "residual heat"@en .
+
+f:SwitchingOff a skos:Concept ;
+    skos:inScheme f:scheme ;
+    skos:prefLabel "Ausschalten"@de,
+        "switching off"@en .
+
+f:Component a skos:Concept ;
+    skos:inScheme f:scheme ;
+    skos:prefLabel "Bauteil"@de,
+        "component"@en .
+
+f:HeatingSurface a skos:Concept ;
+    skos:broader f:Component ;
+    skos:inScheme f:scheme ;
+    skos:prefLabel "Heizfläche"@de,
+        "heating surface"@en .
+
+f:ResidualHeatIndicator a skos:Concept ;
+    skos:definition "Anzeige einer Heizplatte, die leuchtet, solange die Heizfläche oberhalb einer festgelegten Temperatur ist."@de ;
+    skos:inScheme f:scheme ;
+    skos:prefLabel "Restwärmeanzeige"@de,
+        "residual heat indicator"@en .
+
+f:scheme a skos:ConceptScheme .
+

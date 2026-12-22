@@ -1,0 +1,8 @@
+﻿Nr;Gruppe;Art;Sprache;Inhalt;Beleg;Fundstelle;Status;Kritikalität;Entscheidung;Anmerkung;Schlüssel
+1;entzündbare Flüssigkeit;Benennung;de;leicht entzündliche Flüssigkeit (abgelehnte Benennung);"belegt; S1 Beispielquelle: Laborheizplatte (fiktiv)";S1 §2;Vorschlag;;;;term:FlammableLiquid:de:leicht entzündliche Flüssigkeit
+2;entzündbare Flüssigkeit;Aussage;;"A9: entzündbare Flüssigkeit – canCause – Brand (möglich; wenn Flüssigkeit wird auf der Heizplatte erhitzt)";"abgeleitet; S1 Beispielquelle: Laborheizplatte (fiktiv)";S1 §2 (aus dem Verbot abgeleitet);Vorschlag;kritisch;;;statement:A9
+3;ISO 13732-1;Begriff;;"ISO 13732-1 (ISO13732_1; Einzelgegenstand)";"kein Beleg (Annahme); Bezug: S1 Beispielquelle: Laborheizplatte (fiktiv)";Rechercheeinstieg;Vorschlag;;;;entity:ISO13732_1
+4;ISO 13732-1;Benennung;en;ISO 13732-1 (Vorzugsbenennung);"kein Beleg (Annahme); Bezug: S1 Beispielquelle: Laborheizplatte (fiktiv)";Rechercheeinstieg;Vorschlag;;;;term:ISO13732_1:en:ISO 13732-1
+5;ISO 13732-1;Aussage;;A11: ISO 13732-1 – appliesInContext – Heizfläche (unklar);"kein Beleg (Annahme); Bezug: S1 Beispielquelle: Laborheizplatte (fiktiv)";Rechercheeinstieg, Volltext nicht geprüft;Vorschlag;;;;statement:A11
+6;US-Markt;Begriff;;"US-Markt (MarketUS; Einzelgegenstand)";"kein Beleg (Annahme); Bezug: S1 Beispielquelle: Laborheizplatte (fiktiv)";project.md;Vorschlag;;;;entity:MarketUS
+7;US-Markt;Benennung;de;US-Markt (Vorzugsbenennung);"kein Beleg (Annahme); Bezug: S1 Beispielquelle: Laborheizplatte (fiktiv)";project.md;Vorschlag;;;;term:MarketUS:de:US-Markt

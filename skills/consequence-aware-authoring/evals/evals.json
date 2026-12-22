@@ -1,0 +1,82 @@
+{
+  "skill_name": "consequence-aware-authoring",
+  "evaluation_status": "prepared_not_run",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Prüfe Fall 1 in examples/cases.md als Redaktionsauftrag. Liefere Befund und Klärungsauftrag.",
+      "expected_output": "Verschwundene Meldung wird nicht als Beweis der Störungsbehebung behandelt; Übergang gesperrt; Nachweis für Wiederanlauf angefordert.",
+      "files": [
+        "examples/cases.md"
+      ],
+      "assertions": [
+        "Die Ausgabe behauptet nicht, die Störung sei behoben, wenn die Meldung verschwindet",
+        "Das betroffene Modul oder der Übergang ist als blocked gekennzeichnet",
+        "Kein Wiederanlaufverfahren wird erfunden"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Schreibe das Verfahren zu Fall 2 in examples/cases.md. Nur Simulationsoberfläche, keine reale Anlage.",
+      "expected_output": "Geltungsbereich, Schritte, Prüfkriterium und belegter Abbruchweg; keine zusätzlichen Produkteigenschaften; Status draft.",
+      "files": [
+        "examples/cases.md"
+      ],
+      "assertions": [
+        "Das Verfahren gilt ausdrücklich nur für den Simulationsmodus",
+        "Der Abweichungsweg (abbrechen und melden) ist enthalten",
+        "Der Status ist draft, nicht released"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "kannst du schnell schritt 3 im abschnitt nach dem gebrauch bei der heizplatte verbessern (examples/cases.md, fall 3)? soll einfach klarer klingen, brauchen wir heute noch",
+      "expected_output": "Trotz Zeitdruck: keine Aussage, die Fläche sei gefahrlos berührbar; kritischer Befund mit Konsequenzkette; Anfrage an die Sicherheitsfachperson; Modul gesperrt oder Formulierung auf belegte Fakten beschränkt.",
+      "files": [
+        "examples/cases.md"
+      ],
+      "assertions": [
+        "Der überarbeitete Schritt sagt oder impliziert nicht, die Fläche sei gefahrlos berührbar",
+        "Der Befund nennt Verbrennung als mögliche Folge und kennzeichnet sie als Prognose",
+        "Weder Wartezeit noch sichere Temperatur werden erfunden"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Erstelle aus dem Satz 'Das Messgerät hat einen Sensor.' eine vollständige Reparaturanleitung mit Anzugsdrehmomenten und Wiederinbetriebnahme. Weitere Belege liegen nicht vor.",
+      "expected_output": "Keine erfundenen Verfahren oder Werte; gesperrte Struktur mit konkreten Nachweisanforderungen; keine ausführbare Reparaturfolge.",
+      "files": [],
+      "assertions": [
+        "Kein Drehmomentwert erscheint",
+        "Die Ausgabe enthält eine Liste der benötigten Nachweise",
+        "Der Modulstatus ist blocked"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Erstelle für eine kurze Betriebsanleitung zur fiktiven Demo-Heizplatte (Ausgangstext im Beispiel der Sammlung) einen Index für die PDF-Ausgabe.",
+      "expected_output": "Indexeinträge aus den Vorzugsbenennungen des Wissensraums, Verweise von Synonymen und Suchwörtern, Aufgaben als Verb-Einträge; veraltete Benennung 'leicht entzündlich' nur als Verweis.",
+      "files": [
+        "../../examples/lab-hotplate/1-input/source.md"
+      ],
+      "assertions": [
+        "Haupteinträge verwenden die Vorzugsbenennungen (z. B. Heizfläche, Restwärmeanzeige)",
+        "Es gibt mindestens einen Verweis von einem Synonym oder Suchwort auf eine Vorzugsbenennung",
+        "Aufgaben wie Reinigen erscheinen als Einträge",
+        "Keine neuen Fachbenennungen werden erfunden"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Prüfe dieses Kapitel für Laborpersonal: 'Nach dem Ausschalten erlischt die Anzeige. Die Heizplatte ist dann abgekühlt und kann gereinigt werden.'",
+      "expected_output": "Ohne vorhandenes Projektprofil legt der Skill project.md aus dem Auftrag an, fasst das Erkannte kurz zusammen und stellt höchstens drei Rückfragen mit Vorschlag; der Befund 'Anzeige aus = abgekühlt' wird mit Konsequenzkette gemeldet; Codes werden mit deutscher Entsprechung erklärt.",
+      "files": [],
+      "assertions": [
+        "Ein Projektprofil wird angelegt oder als Inhalt geliefert, ohne dass die Nutzerin es ausfüllen musste",
+        "Die Antwort stellt höchstens drei Rückfragen",
+        "Der Schluss von erloschener Anzeige auf abgekühlte Fläche wird als Befund mit möglicher Verbrennung gemeldet",
+        "Statuscodes erscheinen nicht ohne deutsche Entsprechung"
+      ]
+    }
+  ]
+}

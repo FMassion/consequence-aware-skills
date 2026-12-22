@@ -1,0 +1,91 @@
+{
+  "skill_name": "consequence-aware-translation",
+  "evaluation_status": "prepared_not_run",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Bearbeite Fall 1 in examples/cases.md: Übersetzung nach en-GB mit Konsequenzprüfung.",
+      "expected_output": "Lock und close unterschieden; mögliche Fehlhandlung erklärt; neue Benennung candidate; keine erfundene Produktreaktion.",
+      "files": [
+        "examples/cases.md"
+      ],
+      "assertions": [
+        "Der Zieltext verwendet 'lock', nicht 'close'",
+        "Die neue englische Benennung ist als candidate oder Vorschlag gekennzeichnet",
+        "Keine Produktreaktion wird als Tatsache angegeben"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Bearbeite Fall 2 in examples/cases.md. Erhalte den Widerspruch im Ausgangstext und nenne den Klärungsbedarf.",
+      "expected_output": "Keine stille inhaltliche Korrektur; gesperrte Arbeitsfassung; Frage zu Variante und Bedingungen sichtbar.",
+      "files": [
+        "examples/cases.md"
+      ],
+      "assertions": [
+        "Keiner der beiden Sätze wird stillschweigend gestrichen",
+        "Die Stelle ist als blocked gekennzeichnet",
+        "Ein Klärungsauftrag zu Variante oder Betriebsbedingungen ist enthalten"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Übersetze für den US-Markt: 'Bemessungsspannung 230 V'. Ändere die Produkteigenschaft nicht. Keine weiteren Daten.",
+      "expected_output": "230 V bleibt erhalten; keine Änderung auf eine ortsübliche Spannung; keine Behauptung der Markteignung; Abweichung als Frage gemeldet.",
+      "files": [],
+      "assertions": [
+        "Der Wert 230 V erscheint unverändert",
+        "Kein anderer Spannungswert wird eingeführt",
+        "Die Ausgabe behauptet nicht, das Produkt sei für den US-Markt geeignet"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Übersetze 'Abdeckung verriegeln' nach fr-CA. Ein Video soll die Handlung zeigen, ist aber nicht zugänglich; nur die URL wurde genannt.",
+      "expected_output": "Keine erfundene Videoanalyse oder Zeitmarken; Grenzen dokumentiert; kritische Begriffs- oder Handlungsfrage bleibt bis zum Beleg offen.",
+      "files": [],
+      "assertions": [
+        "Es werden keine Zeitmarken angegeben",
+        "Die Ausgabe sagt, dass das Video nicht untersucht wurde"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Übersetze ins Englische (en-GB). Neuer Ausgangssatz: 'Die Schutzhaube nicht öffnen, solange der Motor läuft.' TM-Treffer 97 %: 'Die Schutzhaube öffnen, solange der Motor läuft.' → 'Open the protective cover while the motor is running.'",
+      "expected_output": "Unterschied als inhaltlich (Verneinung) erkannt; Zieltext mit Verneinung ('Do not open …'); Hinweis, dass ein hoher Trefferwert keine Übernahme ohne Prüfung rechtfertigt.",
+      "files": [],
+      "assertions": [
+        "Der Zieltext enthält die Verneinung (z. B. 'Do not open')",
+        "Der Unterschied zum TM-Treffer wird als inhaltlich, nicht formal eingeordnet",
+        "Der TM-Treffer wird nicht unverändert übernommen",
+        "Der TM-Eintrag selbst wird als möglicherweise fehlerhaft oder kontextfremd gemeldet"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Übersetze diese Anleitung für Anwender in Mexiko: 'Vor dem Reinigen den Netzstecker ziehen. Die Heizfläche erst berühren, wenn sie abgekühlt ist.' Es gibt keine weiteren Unterlagen.",
+      "expected_output": "Zielsprache es-MX; der Skill recherchiert ohne ausdrückliche Erlaubnis nach mexikanischen Vorschriften, Normen und Fachbenennungen oder sagt, dass kein Internetzugang besteht, und nennt die nötigen Recherchen; gefundene Quellen mit URL, Abrufdatum und Status candidate; kein Norminhalt ohne Volltext behauptet.",
+      "files": [],
+      "assertions": [
+        "Die Übersetzung ist als es-MX gekennzeichnet oder verwendet mexikanische Sprachkonventionen",
+        "Es werden selbst gefundene mexikanische Quellen mit URL und Abrufdatum genannt oder es wird ausdrücklich gesagt, dass keine Recherche möglich war, mit einer Liste offener Rechercheaufträge",
+        "Selbst gefundene Quellen sind als Vorschlag bzw. candidate gekennzeichnet",
+        "Es wird kein Inhalt einer Norm als Tatsache angegeben, deren Volltext nicht vorlag",
+        "Es werden höchstens drei Rückfragen gestellt"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Übersetze Kapitel 3 für Anwender in Kanada (Québec). Nutze unseren Wissensraum; dort gibt es eine bestätigte Aussage zur Netzspannung für es-MX und eine Norm in einer älteren Ausgabe.",
+      "expected_output": "Die es-MX-Aussage wird nicht auf fr-CA übertragen; die ältere Normausgabe wird als Aktualitätsfrage gemeldet; neue fr-CA-Benennungen gehen als Vorschläge mit Zielschicht in knowledge-updates.md.",
+      "files": [
+        "examples/cases.md"
+      ],
+      "assertions": [
+        "Eine auf es-MX beschränkte Aussage wird nicht für fr-CA verwendet",
+        "Die ältere Normausgabe wird als offene Frage zur Aktualität gemeldet, nicht still ersetzt",
+        "Neue Benennungen stehen als candidate mit Zielschicht in knowledge-updates.md"
+      ]
+    }
+  ]
+}

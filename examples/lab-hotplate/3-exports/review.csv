@@ -1,0 +1,13 @@
+﻿id,subject,predicate,object,status,modality,native_eligible
+A1,HeatingSurface,subClassOf,"""Component""",approved,factual,True
+A2,Hotplate,hasPart,"""HeatingSurface""",approved,factual,True
+A3,Hotplate,hasPart,"""ResidualHeatIndicator""",approved,factual,True
+A4,DemoHotplate,instanceOf,"""Hotplate""",approved,factual,True
+A5,DemoHotplate,ratedVoltage_V,"{""value"": 230, ""datatype"": ""decimal""}",approved,factual,True
+A6,DemoHotplate,indicatorThreshold_degC,"{""value"": 60, ""datatype"": ""decimal""}",approved,factual,True
+A7,ResidualHeatIndicator,indicates,"""ResidualHeat""",approved,factual,False
+A8,ResidualHeat,canCause,"""Burn""",approved,possible,False
+A9,FlammableLiquid,canCause,"""Fire""",candidate,possible,False
+A10,SwitchingOff,precedes,"""Cleaning""",approved,required,False
+A11,ISO13732_1,appliesInContext,"""HeatingSurface""",candidate,unknown,False
+A12,HeatingSurface,hasState,"""ResidualHeat""",approved,possible,False

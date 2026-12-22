@@ -1,0 +1,926 @@
+{
+  "base_iri": "https://example.org/lab-hotplate-demo#",
+  "sources": [
+    {
+      "id": "S1",
+      "title": "Beispielquelle: Laborheizplatte (fiktiv)",
+      "type": "synthetic",
+      "version": "1.0",
+      "access": "complete"
+    }
+  ],
+  "entities": [
+    {
+      "id": "Component",
+      "kind": "class",
+      "category": "object",
+      "area": "object",
+      "terminological": true,
+      "terms": [
+        {
+          "lang": "de",
+          "text": "Bauteil",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §1"
+            }
+          ]
+        },
+        {
+          "lang": "en",
+          "text": "component",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §1"
+            }
+          ]
+        }
+      ],
+      "definitions": [],
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §1"
+        }
+      ]
+    },
+    {
+      "id": "Hotplate",
+      "kind": "class",
+      "category": "object",
+      "area": "object",
+      "terminological": true,
+      "terms": [
+        {
+          "lang": "de",
+          "text": "Heizplatte",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §1"
+            }
+          ]
+        },
+        {
+          "lang": "en",
+          "text": "hotplate",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §1"
+            }
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "lang": "de",
+          "text": "Laborgerät zum Erwärmen von Proben in geeigneten Gefäßen über eine beheizte Fläche.",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §1"
+            }
+          ]
+        },
+        {
+          "lang": "en",
+          "text": "Laboratory device for heating samples in suitable vessels by means of a heated surface.",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §1"
+            }
+          ]
+        }
+      ],
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §1"
+        }
+      ]
+    },
+    {
+      "id": "HeatingSurface",
+      "kind": "class",
+      "category": "object",
+      "area": "object",
+      "terminological": true,
+      "terms": [
+        {
+          "lang": "de",
+          "text": "Heizfläche",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §1"
+            }
+          ]
+        },
+        {
+          "lang": "en",
+          "text": "heating surface",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §1"
+            }
+          ]
+        }
+      ],
+      "definitions": [],
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §1"
+        }
+      ]
+    },
+    {
+      "id": "ResidualHeatIndicator",
+      "kind": "class",
+      "category": "object",
+      "area": "object",
+      "terminological": true,
+      "terms": [
+        {
+          "lang": "de",
+          "text": "Restwärmeanzeige",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §3"
+            }
+          ]
+        },
+        {
+          "lang": "en",
+          "text": "residual heat indicator",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §3"
+            }
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "lang": "de",
+          "text": "Anzeige einer Heizplatte, die leuchtet, solange die Heizfläche oberhalb einer festgelegten Temperatur ist.",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §3"
+            }
+          ]
+        }
+      ],
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §3"
+        }
+      ]
+    },
+    {
+      "id": "ResidualHeat",
+      "kind": "class",
+      "category": "state",
+      "area": "object",
+      "terminological": true,
+      "terms": [
+        {
+          "lang": "de",
+          "text": "Restwärme",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §3"
+            }
+          ]
+        },
+        {
+          "lang": "en",
+          "text": "residual heat",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §3"
+            }
+          ]
+        }
+      ],
+      "definitions": [],
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §3"
+        }
+      ]
+    },
+    {
+      "id": "Burn",
+      "kind": "class",
+      "category": "event",
+      "area": "consequence",
+      "terminological": true,
+      "terms": [
+        {
+          "lang": "de",
+          "text": "Verbrennung",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §2"
+            }
+          ]
+        },
+        {
+          "lang": "en",
+          "text": "burn",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §2"
+            }
+          ]
+        }
+      ],
+      "definitions": [],
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §2"
+        }
+      ]
+    },
+    {
+      "id": "FlammableLiquid",
+      "kind": "class",
+      "category": "substance",
+      "area": "use",
+      "terminological": true,
+      "terms": [
+        {
+          "lang": "de",
+          "text": "entzündbare Flüssigkeit",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §2"
+            }
+          ]
+        },
+        {
+          "lang": "de",
+          "text": "leicht entzündliche Flüssigkeit",
+          "role": "deprecated",
+          "status": "candidate",
+          "evidence": "explicit",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §2"
+            }
+          ]
+        },
+        {
+          "lang": "en",
+          "text": "flammable liquid",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §2"
+            }
+          ]
+        }
+      ],
+      "definitions": [],
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §2"
+        }
+      ]
+    },
+    {
+      "id": "Fire",
+      "kind": "class",
+      "category": "event",
+      "area": "consequence",
+      "terminological": true,
+      "terms": [
+        {
+          "lang": "de",
+          "text": "Brand",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §2"
+            }
+          ]
+        },
+        {
+          "lang": "en",
+          "text": "fire",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §2"
+            }
+          ]
+        }
+      ],
+      "definitions": [],
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §2"
+        }
+      ]
+    },
+    {
+      "id": "SwitchingOff",
+      "kind": "class",
+      "category": "process",
+      "area": "use",
+      "terminological": true,
+      "terms": [
+        {
+          "lang": "de",
+          "text": "Ausschalten",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §3"
+            }
+          ]
+        },
+        {
+          "lang": "en",
+          "text": "switching off",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §3"
+            }
+          ]
+        }
+      ],
+      "definitions": [],
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §3"
+        }
+      ]
+    },
+    {
+      "id": "Cleaning",
+      "kind": "class",
+      "category": "process",
+      "area": "use",
+      "terminological": true,
+      "terms": [
+        {
+          "lang": "de",
+          "text": "Reinigen",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §3"
+            }
+          ]
+        },
+        {
+          "lang": "en",
+          "text": "cleaning",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §3"
+            }
+          ]
+        }
+      ],
+      "definitions": [],
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §3"
+        }
+      ]
+    },
+    {
+      "id": "DemoHotplate",
+      "kind": "individual",
+      "category": "product_model",
+      "area": "object",
+      "terminological": false,
+      "terms": [
+        {
+          "lang": "de",
+          "text": "Demo-Heizplatte",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §1"
+            }
+          ]
+        },
+        {
+          "lang": "en",
+          "text": "demo hotplate",
+          "role": "preferred",
+          "status": "approved",
+          "evidence": "synthetic",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "S1 §1"
+            }
+          ]
+        }
+      ],
+      "definitions": [],
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §1"
+        }
+      ]
+    },
+    {
+      "id": "MarketUS",
+      "kind": "individual",
+      "category": "context",
+      "area": "market",
+      "terminological": false,
+      "terms": [
+        {
+          "lang": "de",
+          "text": "US-Markt",
+          "role": "preferred",
+          "status": "candidate",
+          "evidence": "hypothesis",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "project.md"
+            }
+          ]
+        }
+      ],
+      "definitions": [],
+      "status": "candidate",
+      "evidence": "hypothesis",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "project.md"
+        }
+      ]
+    },
+    {
+      "id": "ISO13732_1",
+      "kind": "individual",
+      "category": "regulation",
+      "area": "regulation",
+      "terminological": false,
+      "terms": [
+        {
+          "lang": "en",
+          "text": "ISO 13732-1",
+          "role": "preferred",
+          "status": "candidate",
+          "evidence": "hypothesis",
+          "refs": [
+            {
+              "source": "S1",
+              "locator": "Rechercheeinstieg"
+            }
+          ]
+        }
+      ],
+      "definitions": [],
+      "status": "candidate",
+      "evidence": "hypothesis",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "Rechercheeinstieg"
+        }
+      ]
+    }
+  ],
+  "properties": [
+    {
+      "id": "hasPart",
+      "kind": "object",
+      "definition": "Ganzes hat Teil."
+    },
+    {
+      "id": "partOf",
+      "kind": "object",
+      "definition": "Teil gehört zu Ganzem."
+    },
+    {
+      "id": "indicates",
+      "kind": "object",
+      "definition": "Anzeige zeigt einen Zustand an; die Anzeige ist kein Beweis des Zustands."
+    },
+    {
+      "id": "precedes",
+      "kind": "object",
+      "definition": "Prozessschritt findet vor einem anderen Schritt desselben Prozesses statt."
+    },
+    {
+      "id": "hasState",
+      "kind": "object",
+      "definition": "Gegenstand befindet sich unter bestimmten Bedingungen in einem Zustand."
+    },
+    {
+      "id": "canCause",
+      "kind": "object",
+      "definition": "Bedingung kann zu einer möglichen Folge führen."
+    },
+    {
+      "id": "appliesInContext",
+      "kind": "object",
+      "definition": "Regel oder Verweis ist in einem Kontext relevant; Anwendbarkeit zu prüfen."
+    },
+    {
+      "id": "ratedVoltage_V",
+      "kind": "data",
+      "definition": "Bemessungsspannung.",
+      "datatype": "decimal",
+      "unit": "V"
+    },
+    {
+      "id": "indicatorThreshold_degC",
+      "kind": "data",
+      "definition": "Temperatur der Heizfläche, oberhalb derer die Restwärmeanzeige leuchtet.",
+      "datatype": "decimal",
+      "unit": "°C"
+    }
+  ],
+  "statements": [
+    {
+      "id": "A1",
+      "subject": "HeatingSurface",
+      "predicate": "subClassOf",
+      "object": "Component",
+      "form": "subclass",
+      "modality": "factual",
+      "context": [],
+      "conditions": [],
+      "scope": {},
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §1"
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "subject": "Hotplate",
+      "predicate": "hasPart",
+      "object": "HeatingSurface",
+      "form": "some",
+      "modality": "factual",
+      "context": [],
+      "conditions": [],
+      "scope": {},
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §1"
+        }
+      ]
+    },
+    {
+      "id": "A3",
+      "subject": "Hotplate",
+      "predicate": "hasPart",
+      "object": "ResidualHeatIndicator",
+      "form": "some",
+      "modality": "factual",
+      "context": [],
+      "conditions": [],
+      "scope": {},
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §1"
+        }
+      ]
+    },
+    {
+      "id": "A4",
+      "subject": "DemoHotplate",
+      "predicate": "instanceOf",
+      "object": "Hotplate",
+      "form": "instance",
+      "modality": "factual",
+      "context": [],
+      "conditions": [],
+      "scope": {},
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §1"
+        }
+      ]
+    },
+    {
+      "id": "A5",
+      "subject": "DemoHotplate",
+      "predicate": "ratedVoltage_V",
+      "object": {
+        "value": 230,
+        "datatype": "decimal"
+      },
+      "form": "assertion",
+      "modality": "factual",
+      "context": [],
+      "conditions": [],
+      "scope": {},
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §1"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "subject": "DemoHotplate",
+      "predicate": "indicatorThreshold_degC",
+      "object": {
+        "value": 60,
+        "datatype": "decimal"
+      },
+      "form": "assertion",
+      "modality": "factual",
+      "context": [],
+      "conditions": [],
+      "scope": {},
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §3 Schritt 2"
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "subject": "ResidualHeatIndicator",
+      "predicate": "indicates",
+      "object": "ResidualHeat",
+      "form": "claim",
+      "modality": "factual",
+      "context": [],
+      "conditions": [
+        "Anzeige leuchtet, solange die Heizfläche wärmer als 60 °C ist"
+      ],
+      "scope": {},
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §3 Schritt 2"
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "subject": "ResidualHeat",
+      "predicate": "canCause",
+      "object": "Burn",
+      "form": "claim",
+      "modality": "possible",
+      "context": [],
+      "conditions": [
+        "Heizfläche wird nach dem Ausschalten berührt"
+      ],
+      "scope": {},
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §2"
+        }
+      ],
+      "consequence": {
+        "class": "physical",
+        "category": "health",
+        "severity": "major"
+      }
+    },
+    {
+      "id": "A9",
+      "subject": "FlammableLiquid",
+      "predicate": "canCause",
+      "object": "Fire",
+      "form": "claim",
+      "modality": "possible",
+      "context": [],
+      "conditions": [
+        "Flüssigkeit wird auf der Heizplatte erhitzt"
+      ],
+      "scope": {},
+      "status": "candidate",
+      "evidence": "derived",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §2 (aus dem Verbot abgeleitet)"
+        }
+      ],
+      "consequence": {
+        "class": "physical",
+        "category": "property",
+        "severity": "critical"
+      }
+    },
+    {
+      "id": "A10",
+      "subject": "SwitchingOff",
+      "predicate": "precedes",
+      "object": "Cleaning",
+      "form": "claim",
+      "modality": "required",
+      "context": [],
+      "conditions": [
+        "Netzstecker wird vor dem Reinigen gezogen"
+      ],
+      "scope": {},
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §3 Schritte 1 und 4"
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "subject": "ISO13732_1",
+      "predicate": "appliesInContext",
+      "object": "HeatingSurface",
+      "form": "claim",
+      "modality": "unknown",
+      "context": [],
+      "conditions": [],
+      "scope": {},
+      "status": "candidate",
+      "evidence": "hypothesis",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "Rechercheeinstieg, Volltext nicht geprüft"
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "subject": "HeatingSurface",
+      "predicate": "hasState",
+      "object": "ResidualHeat",
+      "form": "claim",
+      "modality": "possible",
+      "context": [],
+      "conditions": [
+        "nach dem Ausschalten"
+      ],
+      "scope": {},
+      "status": "approved",
+      "evidence": "synthetic",
+      "refs": [
+        {
+          "source": "S1",
+          "locator": "S1 §2"
+        }
+      ]
+    }
+  ],
+  "issues": [
+    "Alle Freigaben in dieser Datei sind synthetische Testkennzeichen, keine Projektentscheidungen.",
+    "Q1 (kritisch): S1 §3 Schritt 3 setzt 'Anzeige aus' (unter 60 °C) mit 'abgekühlt' gleich. Ob die Fläche bei dieser Temperatur gefahrlos berührt werden kann, steht in keiner Quelle. Zuständige Sicherheitsfachperson fragen; ISO 13732-1 ist ein Rechercheeinstieg, nicht geprüft.",
+    "Q2 (wesentlich): 'leicht entzündlich' ist eine ältere Gefahrenbezeichnung; welche Flüssigkeiten gemeint sind (Gefahrenkategorien, Flammpunkt), legt S1 nicht fest.",
+    "Q3 (wesentlich): Die Gefährdungsstufe 'VORSICHT' ist in S1 nicht mit einer Risikobeurteilung verknüpft.",
+    "Q4 (wesentlich): Bemessungsspannung 230 V; Eignung und Zulassung für Märkte mit anderer Netzspannung (z. B. US-Markt) deckt S1 nicht ab."
+  ],
+  "changes": []
+}

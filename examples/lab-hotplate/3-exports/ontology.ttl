@@ -1,0 +1,157 @@
+@prefix f: <https://example.org/lab-hotplate-demo#> .
+@prefix meta: <https://example.org/consequence-aware-skills/meta#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+skos:altLabel a owl:AnnotationProperty .
+
+skos:definition a owl:AnnotationProperty .
+
+meta:claimRef a owl:AnnotationProperty .
+
+meta:unit a owl:AnnotationProperty .
+
+<https://example.org/lab-hotplate-demo> a owl:Ontology ;
+    rdfs:comment "Exported by knowledge-space-builder (consequence-aware-skills)." .
+
+f:Burn a owl:Class ;
+    rdfs:label "Verbrennung"@de,
+        "burn"@en .
+
+f:Cleaning a owl:Class ;
+    rdfs:label "Reinigen"@de,
+        "cleaning"@en .
+
+f:Fire a owl:Class ;
+    rdfs:label "Brand"@de,
+        "fire"@en .
+
+f:FlammableLiquid a owl:Class ;
+    rdfs:label "entzündbare Flüssigkeit"@de,
+        "flammable liquid"@en .
+
+f:ResidualHeat a owl:Class ;
+    rdfs:label "Restwärme"@de,
+        "residual heat"@en .
+
+f:SwitchingOff a owl:Class ;
+    rdfs:label "Ausschalten"@de,
+        "switching off"@en .
+
+f:appliesInContext a owl:ObjectProperty ;
+    rdfs:label "appliesInContext" ;
+    rdfs:comment "Regel oder Verweis ist in einem Kontext relevant; Anwendbarkeit zu prüfen." .
+
+f:canCause a owl:ObjectProperty ;
+    rdfs:label "canCause" ;
+    rdfs:comment "Bedingung kann zu einer möglichen Folge führen." .
+
+f:hasState a owl:ObjectProperty ;
+    rdfs:label "hasState" ;
+    rdfs:comment "Gegenstand befindet sich unter bestimmten Bedingungen in einem Zustand." .
+
+f:indicates a owl:ObjectProperty ;
+    rdfs:label "indicates" ;
+    rdfs:comment "Anzeige zeigt einen Zustand an; die Anzeige ist kein Beweis des Zustands." .
+
+f:partOf a owl:ObjectProperty ;
+    rdfs:label "partOf" ;
+    rdfs:comment "Teil gehört zu Ganzem." ;
+    owl:inverseOf f:hasPart .
+
+f:precedes a owl:ObjectProperty ;
+    rdfs:label "precedes" ;
+    rdfs:comment "Prozessschritt findet vor einem anderen Schritt desselben Prozesses statt." .
+
+f:ResidualHeatIndicator a owl:Class ;
+    rdfs:label "Restwärmeanzeige"@de,
+        "residual heat indicator"@en ;
+    skos:definition "Anzeige einer Heizplatte, die leuchtet, solange die Heizfläche oberhalb einer festgelegten Temperatur ist."@de .
+
+f:indicatorThreshold_degC a owl:DatatypeProperty ;
+    rdfs:label "indicatorThreshold_degC" ;
+    rdfs:comment "Temperatur der Heizfläche, oberhalb derer die Restwärmeanzeige leuchtet." ;
+    rdfs:range xsd:decimal ;
+    meta:unit "°C" .
+
+f:ratedVoltage_V a owl:DatatypeProperty ;
+    rdfs:label "ratedVoltage_V" ;
+    rdfs:comment "Bemessungsspannung." ;
+    rdfs:range xsd:decimal ;
+    meta:unit "V" .
+
+f:Component a owl:Class ;
+    rdfs:label "Bauteil"@de,
+        "component"@en .
+
+f:HeatingSurface a owl:Class ;
+    rdfs:label "Heizfläche"@de,
+        "heating surface"@en ;
+    rdfs:subClassOf f:Component .
+
+f:DemoHotplate a owl:NamedIndividual,
+        f:Hotplate ;
+    rdfs:label "Demo-Heizplatte"@de,
+        "demo hotplate"@en ;
+    f:indicatorThreshold_degC 60.0 ;
+    f:ratedVoltage_V 230.0 .
+
+f:hasPart a owl:ObjectProperty ;
+    rdfs:label "hasPart" ;
+    rdfs:comment "Ganzes hat Teil." .
+
+f:Hotplate a owl:Class ;
+    rdfs:label "Heizplatte"@de,
+        "hotplate"@en ;
+    rdfs:subClassOf _:N13c7572378294bd39a76e84704fa9160,
+        _:Ncb2d63c8b4d14531ac15c1e1821d4b85 ;
+    skos:definition "Laborgerät zum Erwärmen von Proben in geeigneten Gefäßen über eine beheizte Fläche."@de,
+        "Laboratory device for heating samples in suitable vessels by means of a heated surface."@en .
+
+[] a owl:Axiom ;
+    owl:annotatedProperty f:ratedVoltage_V ;
+    owl:annotatedSource f:DemoHotplate ;
+    owl:annotatedTarget 230.0 ;
+    meta:claimRef <https://example.org/lab-hotplate-demo#claim/A5> .
+
+[] a owl:Axiom ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource f:Hotplate ;
+    owl:annotatedTarget _:Ncb2d63c8b4d14531ac15c1e1821d4b85 ;
+    meta:claimRef <https://example.org/lab-hotplate-demo#claim/A3> .
+
+[] a owl:Axiom ;
+    owl:annotatedProperty rdf:type ;
+    owl:annotatedSource f:DemoHotplate ;
+    owl:annotatedTarget f:Hotplate ;
+    meta:claimRef <https://example.org/lab-hotplate-demo#claim/A4> .
+
+[] a owl:Axiom ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource f:HeatingSurface ;
+    owl:annotatedTarget f:Component ;
+    meta:claimRef <https://example.org/lab-hotplate-demo#claim/A1> .
+
+[] a owl:Axiom ;
+    owl:annotatedProperty f:indicatorThreshold_degC ;
+    owl:annotatedSource f:DemoHotplate ;
+    owl:annotatedTarget 60.0 ;
+    meta:claimRef <https://example.org/lab-hotplate-demo#claim/A6> .
+
+[] a owl:Axiom ;
+    owl:annotatedProperty rdfs:subClassOf ;
+    owl:annotatedSource f:Hotplate ;
+    owl:annotatedTarget _:N13c7572378294bd39a76e84704fa9160 ;
+    meta:claimRef <https://example.org/lab-hotplate-demo#claim/A2> .
+
+_:N13c7572378294bd39a76e84704fa9160 a owl:Restriction ;
+    owl:onProperty f:hasPart ;
+    owl:someValuesFrom f:HeatingSurface .
+
+_:Ncb2d63c8b4d14531ac15c1e1821d4b85 a owl:Restriction ;
+    owl:onProperty f:hasPart ;
+    owl:someValuesFrom f:ResidualHeatIndicator .
+

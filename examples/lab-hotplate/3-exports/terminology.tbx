@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='utf-8'?>
+<tbx xmlns="urn:iso:std:iso:30042:ed-2" type="TBX-Basic" style="dca" xml:lang="en">
+  <tbxHeader>
+    <fileDesc>
+      <sourceDesc>
+        <p>Approved terminology subset; provenance and relations in accompanying knowledge.json.</p>
+      </sourceDesc>
+    </fileDesc>
+  </tbxHeader>
+  <text>
+    <body>
+      <conceptEntry id="Burn">
+        <langSec xml:lang="de">
+          <termSec>
+            <term>Verbrennung</term>
+          </termSec>
+        </langSec>
+        <langSec xml:lang="en">
+          <termSec>
+            <term>burn</term>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="Cleaning">
+        <langSec xml:lang="de">
+          <termSec>
+            <term>Reinigen</term>
+          </termSec>
+        </langSec>
+        <langSec xml:lang="en">
+          <termSec>
+            <term>cleaning</term>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="Component">
+        <langSec xml:lang="de">
+          <termSec>
+            <term>Bauteil</term>
+          </termSec>
+        </langSec>
+        <langSec xml:lang="en">
+          <termSec>
+            <term>component</term>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="Fire">
+        <langSec xml:lang="de">
+          <termSec>
+            <term>Brand</term>
+          </termSec>
+        </langSec>
+        <langSec xml:lang="en">
+          <termSec>
+            <term>fire</term>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="FlammableLiquid">
+        <langSec xml:lang="de">
+          <termSec>
+            <term>entzündbare Flüssigkeit</term>
+          </termSec>
+        </langSec>
+        <langSec xml:lang="en">
+          <termSec>
+            <term>flammable liquid</term>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="HeatingSurface">
+        <langSec xml:lang="de">
+          <termSec>
+            <term>Heizfläche</term>
+          </termSec>
+        </langSec>
+        <langSec xml:lang="en">
+          <termSec>
+            <term>heating surface</term>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="Hotplate">
+        <langSec xml:lang="de">
+          <descrip type="definition">Laborgerät zum Erwärmen von Proben in geeigneten Gefäßen über eine beheizte Fläche.</descrip>
+          <termSec>
+            <term>Heizplatte</term>
+          </termSec>
+        </langSec>
+        <langSec xml:lang="en">
+          <descrip type="definition">Laboratory device for heating samples in suitable vessels by means of a heated surface.</descrip>
+          <termSec>
+            <term>hotplate</term>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="ResidualHeat">
+        <langSec xml:lang="de">
+          <termSec>
+            <term>Restwärme</term>
+          </termSec>
+        </langSec>
+        <langSec xml:lang="en">
+          <termSec>
+            <term>residual heat</term>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="ResidualHeatIndicator">
+        <langSec xml:lang="de">
+          <descrip type="definition">Anzeige einer Heizplatte, die leuchtet, solange die Heizfläche oberhalb einer festgelegten Temperatur ist.</descrip>
+          <termSec>
+            <term>Restwärmeanzeige</term>
+          </termSec>
+        </langSec>
+        <langSec xml:lang="en">
+          <termSec>
+            <term>residual heat indicator</term>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+      <conceptEntry id="SwitchingOff">
+        <langSec xml:lang="de">
+          <termSec>
+            <term>Ausschalten</term>
+          </termSec>
+        </langSec>
+        <langSec xml:lang="en">
+          <termSec>
+            <term>switching off</term>
+          </termSec>
+        </langSec>
+      </conceptEntry>
+    </body>
+  </text>
+</tbx>

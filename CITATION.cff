@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Wenn Sie diese Skills in Publikationen verwenden, zitieren Sie sie bitte wie folgt."
+title: "Consequence-Aware Skills for Technical Communication"
+authors:
+  - family-names: Massion
+    given-names: Francois
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/FMassion/consequence-aware-skills"

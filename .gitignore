@@ -1,0 +1,28 @@
+# macOS und Google Drive
+.DS_Store
+._*
+Icon?
+desktop.ini
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Erzeugte Pakete (liegen am GitHub-Release, nicht im Repository)
+build/
+dist/
+
+# Editoren und lokale KI-Einstellungen
+.vscode/
+.idea/
+.claude/settings.local.json
+
+# Zugangsdaten
+.env
+.env.*
+
+# Eigene Testläufe
+demo-*/
+*-workspace/

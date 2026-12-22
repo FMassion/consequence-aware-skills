@@ -1,0 +1,2 @@
+-r skills/knowledge-space-builder/requirements.txt
+PyYAML>=6,<7

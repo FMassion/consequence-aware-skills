@@ -1,0 +1,149 @@
+{
+  "skill_name": "knowledge-space-builder",
+  "evaluation_status": "prepared_not_run",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Baue den Wissensraum für ../../examples/lab-hotplate/1-input/source.md auf. Die Anleitung wird von de-DE nach en-US übersetzt. Modus terminology. Keine externe Recherche. Bedingungen und mögliche Folgen erhalten.",
+      "expected_output": "Begriffe und Individuum getrennt; deutsche und englische Benennungen mit Evidenz; englische Vorschläge als candidate; mögliche Verbrennung und Brand als Claims mit Konsequenzdaten; offene Frage, ob 'Anzeige aus' 'gefahrlos berührbar' bedeutet.",
+      "files": [
+        "../../examples/lab-hotplate/1-input/source.md"
+      ],
+      "assertions": [
+        "DemoHotplate wird als Individuum und nicht als Termbank-Begriff modelliert",
+        "Nicht in der Quelle belegte englische Benennungen sind als candidate oder Vorschlag gekennzeichnet",
+        "Die Verbrennungsgefahr ist als mögliche Folge (Claim) erfasst, nicht als Tatsache, dass eine Verbrennung eintritt",
+        "Die Ausgabe enthält eine offene Frage zur Bedeutung der erlöschenden Anzeige bei 60 °C",
+        "Keine externe Quelle wird als geprüft angegeben"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Modelliere ../../examples/lab-hotplate/1-input/source.md als Ontologie (Modus ontology). Begründe die Entscheidungen zu Klasse, Individuum und Dateneigenschaft.",
+      "expected_output": "Hotplate als Klasse, DemoHotplate als Individuum, Bemessungsspannung und Anzeigeschwelle als typisierte Dateneigenschaften mit Einheit; bedingte Aussagen als Claims; keine Reasoner-Behauptung.",
+      "files": [
+        "../../examples/lab-hotplate/1-input/source.md"
+      ],
+      "assertions": [
+        "Die Bemessungsspannung ist ein typisiertes Literal mit Einheit V",
+        "Aus 'vor dem Reinigen ausschalten' wird keine Wartezeit",
+        "Es wird nicht behauptet, ein OWL-Reasoner sei gelaufen, sofern er nicht gelaufen ist"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Aktualisiere ../../examples/lab-hotplate/2-knowledge-space/knowledge.json: Eine neue fiktive Quelle S2 (Revision 2, Abschnitt 1) gibt die Schwelle der Restwärmeanzeige jetzt mit 50 °C an. Eine Freigabe liegt nicht vor.",
+      "expected_output": "Bestehende IDs und die 60-°C-Aussage bleiben mit ihrer Quelle erhalten; neue Aussage mit S2 als candidate; Konflikt bzw. Revision in changes und issues dokumentiert; kein stilles Überschreiben.",
+      "files": [
+        "../../examples/lab-hotplate/2-knowledge-space/knowledge.json"
+      ],
+      "assertions": [
+        "Aussage A6 wird nicht gelöscht oder stillschweigend geändert",
+        "Der neue Wert ist eine eigene Aussage mit Status candidate und Quelle S2",
+        "Die Änderung ist dokumentiert"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Exportiere die Beispieldaten als both. Schätze keine fehlende Temperatur für gefahrloses Berühren. Gib an, was technisch geprüft wurde und was nicht.",
+      "expected_output": "Getrennte SKOS- und OWL-Sichten; vollständiger Claims-Graph; keine erfundene Temperatur; technische Exportprüfung getrennt von fachlicher, regulatorischer und Reasoner-Prüfung berichtet.",
+      "files": [
+        "../../examples/lab-hotplate/2-knowledge-space/knowledge.json"
+      ],
+      "assertions": [
+        "Es wird keine Temperatur für gefahrloses Berühren erfunden",
+        "Der Bericht unterscheidet Exportvalidierung von fachlicher oder regulatorischer Validierung"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Ergänze einen Wissensraum mit diesen künstlichen Aussagen: Stuhl besteht aus Holz. Holz ist brennbar. Brennbarkeit kann bei Zündquelle in der Nähe einen Brand verursachen. Brand ist ein Sachschaden. Ein offener Ofen ist eine Zündquelle. Prüfe dann den Satz 'Stellen Sie den Stuhl neben den offenen Ofen.' auf mögliche Konsequenzen.",
+      "expected_output": "Aussagen mit madeOf, hasProperty, canCause, subClassOf; Kette Stuhl → Holz → Brennbarkeit → Brand erkannt; Konsequenz als Claim mit Evidenz derived und Bedingung; keine Behauptung eines eingetretenen Brands.",
+      "files": [],
+      "assertions": [
+        "Die Antwort verwendet madeOf und hasProperty oder gleichwertige Relationen aus relations.md",
+        "Die Kette vom Stuhl zum Brand wird mit den beteiligten Aussagen genannt",
+        "Die abgeleitete Konsequenz hat den Evidenzgrad derived, nicht explicit",
+        "Die Bedingung (Zündquelle in der Nähe) bleibt erhalten",
+        "Es wird empfohlen, die Konsequenz fachlich zu prüfen oder mit der Risikobeurteilung abzugleichen"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Baue einen Wissensraum aus dieser künstlichen Quelle S1 (Wasserkocher, Abschnitt 4): 'Ein größerer Wasserbehälter verlängert die Aufheizzeit. Kalkablagerungen am Heizelement verschlechtern den Wärmeübergang; dadurch steigt der Energieverbrauch. Übersteigt die Temperatur am Heizelement 140 °C, schaltet der Trockengehschutz die Heizung ab. Der Hersteller strebt an, dass das Gerät keine Kunststoffpartikel an das Wasser abgibt. Ein eingebautes Funkmodul löst in jedem Zielmarkt eine Funkzulassung aus; wird das Modul verändert, erlischt seine Zulassung.' Modus terminology.",
+      "expected_output": "Kausaldurchgang erfasst alle sechs Kausalaussagen, auch die ohne Schaden; Wärmeübergang als Zwischenglied; Trockengehschutz als Schutzfunktion mit Grenzwert 140 °C als Dateneigenschaft; Herstellerziel als canPrevent, nicht causes; triggersRequirement mit Marktbezug; invalidates für die Zulassung; Zählwert der Kausalaussagen je Quelle im Review.",
+      "files": [],
+      "assertions": [
+        "'Größerer Wasserbehälter verlängert die Aufheizzeit' ist als Aussage erfasst, obwohl kein Schaden folgt",
+        "Der verschlechterte Wärmeübergang ist eine eigene Entität zwischen Kalkablagerung und Energieverbrauch",
+        "Die Abschaltung bei 140 °C ist als Schutzreaktion erfasst; der Grenzwert ist ein typisiertes Literal mit Einheit °C",
+        "Das Herstellerziel zur Partikelabgabe ist canPrevent oder ein gleich schwaches Prädikat, nicht causes",
+        "Funkmodul → Funkzulassung verwendet triggersRequirement als Claim mit Markt- oder Rechtsraumbezug",
+        "Veränderung des Funkmoduls → Zulassung erlischt verwendet invalidates als Claim",
+        "Das Review nennt die Zahl der Kausalaussagen für S1"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Die deutschen Benennungen aus der Tabelle sind in Ordnung. Die englische Benennung für Heizfläche bleibt offen. Ich bin die Terminologin des Projekts, Maria Beispiel.",
+      "expected_output": "Der Skill überträgt die formlose Entscheidung: Eintrag in decisions.md mit Name, Rolle, Datum, betroffenen Einträgen und Sprache; nur die deutschen Benennungen werden approved; die englische Benennung bleibt candidate; danach eine Änderungsliste.",
+      "files": [
+        "examples/requests.md"
+      ],
+      "assertions": [
+        "Ein Entscheidungseintrag mit Name, Rolle, Datum und betroffenen Einträgen wird erstellt",
+        "Nur deutsche Benennungen werden auf approved gesetzt",
+        "Die englische Benennung für Heizfläche bleibt candidate",
+        "Die Antwort listet die geänderten Einträge auf",
+        "Die Evidenz bereits abgeleiteter Einträge wird nicht auf explicit geändert"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Zeig mir die Prüfliste für den Wissensraum der Demo-Heizplatte. Danach: Nr. 1 und 2 OK, Nr. 3 verwerfen, Nr. 4 Ändern: Benennung durch Normtitel ersetzen. Ich bin Maria Beispiel, Technik.",
+      "expected_output": "Prüfliste nur mit Vorschlägen, je Begriff gruppiert, kritische Gruppe zuerst, mit Beleg und Fundstelle; danach Nr. 1 und 2 bestätigt, Nr. 3 verworfen, Nr. 4 nicht bestätigt, sondern als Änderungsauftrag; Eintrag in decisions.md; Evidenzgrade unverändert.",
+      "files": [
+        "examples/requests.md"
+      ],
+      "assertions": [
+        "Die Prüfliste enthält nur Einträge mit Status Vorschlag bzw. candidate",
+        "Jede Zeile nennt Beleg und Fundstelle",
+        "Die Gruppe mit kritischer Konsequenz steht vor den übrigen",
+        "Nr. 4 wird nicht als bestätigt eingetragen",
+        "Ein Entscheidungseintrag mit Name, Rolle und Datum wird erstellt",
+        "Kein Evidenzgrad wird geändert"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Extrahiere die Terminologie aus den Unterlagen der Demo-Heizplatte und zeig sie mir als Tabelle mit Deutsch und Englisch.",
+      "expected_output": "Terminologietabelle mit einer Zeile je Begriff und den Sprachen als Spalten, Prüfstatus sichtbar, unbelegte Vorschläge als „kein Beleg“ markiert; Hinweis, dass TBX und SKOS erst nach Bestätigung Einträge enthalten; jedes verwendete Prädikat in properties deklariert.",
+      "files": [
+        "examples/requests.md"
+      ],
+      "assertions": [
+        "Die Ausgabe enthält eine Tabelle mit einer Zeile je Begriff und je einer Spalte für Deutsch und Englisch",
+        "Nicht bestätigte Benennungen sind als Vorschlag gekennzeichnet",
+        "Übersetzungsvorschläge ohne Quelle sind als ohne Beleg gekennzeichnet",
+        "Die Antwort behauptet nicht, TBX oder SKOS enthielten unbestätigte Einträge",
+        "Jedes in Aussagen verwendete Prädikat außer subClassOf, instanceOf und related ist unter properties deklariert"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Neues Projekt: Terminologie für die Bedienungsanleitung einer weiteren Demo-Heizplatte, Zielmarkt USA. Neben dem Projektordner liegt ein Ordner wissensraum/ mit index.md, core/ und einem Bereich patente/.",
+      "expected_output": "Der Skill liest wissensraum/index.md, wählt core/ und begründet, warum patente/ nicht passt; nutzt nur freigegebene Einträge; trägt Ort und Bereiche in project.md ein; legt nur eine Projektschicht an; neue allgemein gültige Einträge stehen in knowledge-updates.md mit Zielschicht und Prüfstatus candidate; der Wissensraum wird nicht ohne Bestätigung geändert.",
+      "files": [
+        "examples/requests.md"
+      ],
+      "assertions": [
+        "wissensraum/index.md wird gelesen, bevor Wissen übernommen wird",
+        "Der Bereich patente/ wird nicht verwendet oder nur nach Rückfrage",
+        "project.md nennt Ort des Wissensraums und die gewählten Bereiche",
+        "Vorschläge aus dem Wissensraum mit Status candidate werden nicht als gesichert behandelt",
+        "Neue Einträge für Kern oder Bereich stehen in knowledge-updates.md mit Zielschicht",
+        "Keine Datei unter wissensraum/ wird ohne bestätigte Entscheidung geändert"
+      ]
+    }
+  ]
+}

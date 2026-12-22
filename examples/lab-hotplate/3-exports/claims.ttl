@@ -1,0 +1,181 @@
+@prefix f: <https://example.org/lab-hotplate-demo#> .
+@prefix meta: <https://example.org/consequence-aware-skills/meta#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+f:MarketUS meta:area "market" .
+
+<https://example.org/lab-hotplate-demo#claim/A1> a meta:Claim ;
+    meta:evidence "synthetic" ;
+    meta:evidenceRecord [ meta:locator "S1 §1" ;
+            meta:source <https://example.org/lab-hotplate-demo#source/S1> ] ;
+    meta:form "subclass" ;
+    meta:modality "factual" ;
+    meta:object f:Component ;
+    meta:predicate rdfs:subClassOf ;
+    meta:status "approved" ;
+    meta:subject f:HeatingSurface .
+
+<https://example.org/lab-hotplate-demo#claim/A10> a meta:Claim ;
+    meta:condition "Netzstecker wird vor dem Reinigen gezogen" ;
+    meta:evidence "synthetic" ;
+    meta:evidenceRecord [ meta:locator "S1 §3 Schritte 1 und 4" ;
+            meta:source <https://example.org/lab-hotplate-demo#source/S1> ] ;
+    meta:form "claim" ;
+    meta:modality "required" ;
+    meta:object f:Cleaning ;
+    meta:predicate f:precedes ;
+    meta:status "approved" ;
+    meta:subject f:SwitchingOff .
+
+<https://example.org/lab-hotplate-demo#claim/A11> a meta:Claim ;
+    meta:evidence "hypothesis" ;
+    meta:evidenceRecord [ meta:locator "Rechercheeinstieg, Volltext nicht geprüft" ;
+            meta:source <https://example.org/lab-hotplate-demo#source/S1> ] ;
+    meta:form "claim" ;
+    meta:modality "unknown" ;
+    meta:object f:HeatingSurface ;
+    meta:predicate f:appliesInContext ;
+    meta:status "candidate" ;
+    meta:subject f:ISO13732_1 .
+
+<https://example.org/lab-hotplate-demo#claim/A12> a meta:Claim ;
+    meta:condition "nach dem Ausschalten" ;
+    meta:evidence "synthetic" ;
+    meta:evidenceRecord [ meta:locator "S1 §2" ;
+            meta:source <https://example.org/lab-hotplate-demo#source/S1> ] ;
+    meta:form "claim" ;
+    meta:modality "possible" ;
+    meta:object f:ResidualHeat ;
+    meta:predicate f:hasState ;
+    meta:status "approved" ;
+    meta:subject f:HeatingSurface .
+
+<https://example.org/lab-hotplate-demo#claim/A2> a meta:Claim ;
+    meta:evidence "synthetic" ;
+    meta:evidenceRecord [ meta:locator "S1 §1" ;
+            meta:source <https://example.org/lab-hotplate-demo#source/S1> ] ;
+    meta:form "some" ;
+    meta:modality "factual" ;
+    meta:object f:HeatingSurface ;
+    meta:predicate f:hasPart ;
+    meta:status "approved" ;
+    meta:subject f:Hotplate .
+
+<https://example.org/lab-hotplate-demo#claim/A3> a meta:Claim ;
+    meta:evidence "synthetic" ;
+    meta:evidenceRecord [ meta:locator "S1 §1" ;
+            meta:source <https://example.org/lab-hotplate-demo#source/S1> ] ;
+    meta:form "some" ;
+    meta:modality "factual" ;
+    meta:object f:ResidualHeatIndicator ;
+    meta:predicate f:hasPart ;
+    meta:status "approved" ;
+    meta:subject f:Hotplate .
+
+<https://example.org/lab-hotplate-demo#claim/A4> a meta:Claim ;
+    meta:evidence "synthetic" ;
+    meta:evidenceRecord [ meta:locator "S1 §1" ;
+            meta:source <https://example.org/lab-hotplate-demo#source/S1> ] ;
+    meta:form "instance" ;
+    meta:modality "factual" ;
+    meta:object f:Hotplate ;
+    meta:predicate rdf:type ;
+    meta:status "approved" ;
+    meta:subject f:DemoHotplate .
+
+<https://example.org/lab-hotplate-demo#claim/A5> a meta:Claim ;
+    meta:evidence "synthetic" ;
+    meta:evidenceRecord [ meta:locator "S1 §1" ;
+            meta:source <https://example.org/lab-hotplate-demo#source/S1> ] ;
+    meta:form "assertion" ;
+    meta:modality "factual" ;
+    meta:object 230.0 ;
+    meta:predicate f:ratedVoltage_V ;
+    meta:status "approved" ;
+    meta:subject f:DemoHotplate .
+
+<https://example.org/lab-hotplate-demo#claim/A6> a meta:Claim ;
+    meta:evidence "synthetic" ;
+    meta:evidenceRecord [ meta:locator "S1 §3 Schritt 2" ;
+            meta:source <https://example.org/lab-hotplate-demo#source/S1> ] ;
+    meta:form "assertion" ;
+    meta:modality "factual" ;
+    meta:object 60.0 ;
+    meta:predicate f:indicatorThreshold_degC ;
+    meta:status "approved" ;
+    meta:subject f:DemoHotplate .
+
+<https://example.org/lab-hotplate-demo#claim/A7> a meta:Claim ;
+    meta:condition "Anzeige leuchtet, solange die Heizfläche wärmer als 60 °C ist" ;
+    meta:evidence "synthetic" ;
+    meta:evidenceRecord [ meta:locator "S1 §3 Schritt 2" ;
+            meta:source <https://example.org/lab-hotplate-demo#source/S1> ] ;
+    meta:form "claim" ;
+    meta:modality "factual" ;
+    meta:object f:ResidualHeat ;
+    meta:predicate f:indicates ;
+    meta:status "approved" ;
+    meta:subject f:ResidualHeatIndicator .
+
+<https://example.org/lab-hotplate-demo#claim/A8> a meta:Claim ;
+    meta:condition "Heizfläche wird nach dem Ausschalten berührt" ;
+    meta:consequence_category "health" ;
+    meta:consequence_class "physical" ;
+    meta:consequence_severity "major" ;
+    meta:evidence "synthetic" ;
+    meta:evidenceRecord [ meta:locator "S1 §2" ;
+            meta:source <https://example.org/lab-hotplate-demo#source/S1> ] ;
+    meta:form "claim" ;
+    meta:modality "possible" ;
+    meta:object f:Burn ;
+    meta:predicate f:canCause ;
+    meta:status "approved" ;
+    meta:subject f:ResidualHeat .
+
+<https://example.org/lab-hotplate-demo#claim/A9> a meta:Claim ;
+    meta:condition "Flüssigkeit wird auf der Heizplatte erhitzt" ;
+    meta:consequence_category "property" ;
+    meta:consequence_class "physical" ;
+    meta:consequence_severity "critical" ;
+    meta:evidence "derived" ;
+    meta:evidenceRecord [ meta:locator "S1 §2 (aus dem Verbot abgeleitet)" ;
+            meta:source <https://example.org/lab-hotplate-demo#source/S1> ] ;
+    meta:form "claim" ;
+    meta:modality "possible" ;
+    meta:object f:Fire ;
+    meta:predicate f:canCause ;
+    meta:status "candidate" ;
+    meta:subject f:FlammableLiquid .
+
+f:Burn meta:area "consequence" .
+
+f:Cleaning meta:area "use" .
+
+f:Component meta:area "object" .
+
+f:Fire meta:area "consequence" .
+
+f:FlammableLiquid meta:area "use" .
+
+f:ISO13732_1 meta:area "regulation" .
+
+f:SwitchingOff meta:area "use" .
+
+f:ResidualHeatIndicator meta:area "object" .
+
+f:DemoHotplate meta:area "object" .
+
+f:Hotplate meta:area "object" .
+
+f:ResidualHeat meta:area "object" .
+
+f:HeatingSurface meta:area "object" .
+
+<https://example.org/lab-hotplate-demo#source/S1> a meta:Source ;
+    meta:access "complete" ;
+    meta:title "Beispielquelle: Laborheizplatte (fiktiv)" ;
+    meta:type "synthetic" ;
+    meta:version "1.0" .
+

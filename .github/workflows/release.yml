@@ -1,0 +1,30 @@
+name: release
+
+# Baut bei einem Versions-Tag (z. B. v1.0.0) die drei Skill-ZIPs und hängt sie an das GitHub-Release.
+# Ein auf der GitHub-Webseite angelegtes Release wird ergänzt; fehlt es, wird es angelegt.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/build_skills.py
+      - name: ZIP-Dateien an das Release hängen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if ! gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes "Siehe CHANGELOG.md." --verify-tag
+          fi
+          gh release upload "$GITHUB_REF_NAME" build/*.zip --clobber
